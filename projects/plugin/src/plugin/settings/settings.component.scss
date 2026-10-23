@@ -1,0 +1,35 @@
+.plex-settings {
+  padding-bottom: 24px;
+}
+
+.pin-code {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: 10px;
+  text-align: center;
+  padding: 12px 0;
+  color: #e5a00d;
+  font-family: ui-monospace, Menlo, monospace;
+}
+
+.buttons {
+  padding: 4px 16px 12px;
+}
+
+.plex-yellow {
+  --background: #e5a00d;
+  --background-activated: #cc8e0b;
+  --color: #1f1f1f;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.ok {
+  color: var(--ion-color-success, #2dd36f);
+  font-weight: 600;
+}
+
+.ko {
+  color: var(--ion-color-danger, #eb445a);
+  font-weight: 600;
+}

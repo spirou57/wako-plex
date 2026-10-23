@@ -1,0 +1,30 @@
+:host {
+  display: block;
+  margin: 8px 0;
+}
+
+.plex-play {
+  --background: #282a2d;
+  --background-activated: #1f2023;
+  --color: #ffffff;
+  --border-radius: 10px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+
+  &.plex-muted {
+    opacity: 0.6;
+  }
+}
+
+.plex-logo {
+  color: #e5a00d;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-inline-end: 10px;
+}
+
+ion-spinner {
+  color: #e5a00d;
+  margin-inline-end: 6px;
+}

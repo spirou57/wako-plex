@@ -1,0 +1,13 @@
+<ion-button
+  class="plex-play"
+  expand="block"
+  [class.plex-muted]="state === 'not-found' || state === 'searching'"
+  [disabled]="state === 'searching' || state === 'not-found'"
+  (click)="onClick()"
+>
+  @if (state === 'searching') {
+    <ion-spinner name="dots" slot="start"></ion-spinner>
+  }
+  <span class="plex-logo" slot="start">PLEX</span>
+  {{ label }}
+</ion-button>

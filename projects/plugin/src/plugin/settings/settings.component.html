@@ -1,0 +1,173 @@
+@if (isModal) {
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Plex</ion-title>
+      <ion-buttons slot="end">
+        <ion-button (click)="close()">{{ 'settings.close' | translate }}</ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content>
+    <ng-container *ngTemplateOutlet="body"></ng-container>
+  </ion-content>
+} @else {
+  <ng-container *ngTemplateOutlet="body"></ng-container>
+}
+
+<ng-template #body>
+<div class="plex-settings">
+  @if (settings) {
+    <!-- Account -->
+    <ion-list inset="true">
+      <ion-list-header>
+        <ion-label>{{ 'settings.account' | translate }}</ion-label>
+      </ion-list-header>
+
+      @if (settings.userToken) {
+        <ion-item>
+          <ion-label>
+            <h3>{{ 'settings.signedInAs' | translate }}</h3>
+            <p>{{ settings.username || 'Plex' }}</p>
+          </ion-label>
+          <ion-button slot="end" fill="clear" color="danger" (click)="signOut()">
+            {{ 'settings.signOut' | translate }}
+          </ion-button>
+        </ion-item>
+      } @else if (pin) {
+        <ion-item lines="none">
+          <ion-label class="ion-text-wrap">
+            <p>{{ 'settings.pinHelp' | translate }}</p>
+          </ion-label>
+        </ion-item>
+        <div class="pin-code">{{ pin.code }}</div>
+        <ion-item lines="none">
+          <ion-spinner name="dots" slot="start"></ion-spinner>
+          <ion-label>{{ 'settings.pinWaiting' | translate }}</ion-label>
+        </ion-item>
+        <div class="buttons">
+          <ion-button expand="block" class="plex-yellow" (click)="openLinkPage()">
+            {{ 'settings.openLink' | translate }}
+          </ion-button>
+          <ion-button expand="block" fill="clear" (click)="cancelSignIn()">
+            {{ 'settings.cancel' | translate }}
+          </ion-button>
+        </div>
+      } @else {
+        <ion-item lines="none">
+          <ion-label class="ion-text-wrap">
+            <p>{{ 'settings.signInHelp' | translate }}</p>
+          </ion-label>
+        </ion-item>
+        <div class="buttons">
+          <ion-button expand="block" class="plex-yellow" (click)="signIn()">
+            {{ 'settings.signIn' | translate }}
+          </ion-button>
+        </div>
+        @if (pinError) {
+          <ion-item lines="none">
+            <ion-label color="danger" class="ion-text-wrap">{{ 'settings.pinError' | translate }}</ion-label>
+          </ion-item>
+        }
+      }
+    </ion-list>
+
+    <!-- Server -->
+    @if (settings.userToken) {
+      <ion-list inset="true">
+        <ion-list-header>
+          <ion-label>{{ 'settings.server' | translate }}</ion-label>
+          @if (loadingServers) {
+            <ion-spinner name="dots"></ion-spinner>
+          }
+        </ion-list-header>
+
+        @if (!loadingServers && servers.length === 0) {
+          <ion-item lines="none">
+            <ion-label class="ion-text-wrap">{{ 'settings.noServer' | translate }}</ion-label>
+          </ion-item>
+        }
+
+        <ion-radio-group
+          [value]="settings.server?.clientIdentifier"
+          (ionChange)="selectServer($any($event).detail.value)"
+        >
+          @for (server of servers; track server.clientIdentifier) {
+            <ion-item>
+              <ion-radio [value]="server.clientIdentifier" justify="space-between">{{ server.name }}</ion-radio>
+            </ion-item>
+          }
+        </ion-radio-group>
+      </ion-list>
+    }
+
+    <!-- Connection status -->
+    @if (settings.server) {
+      <ion-list inset="true">
+        <ion-item lines="none">
+          @if (testing) {
+            <ion-spinner name="dots" slot="start"></ion-spinner>
+            <ion-label>{{ 'settings.testing' | translate }}</ion-label>
+          } @else if (connection) {
+            <ion-label class="ion-text-wrap">
+              <h3 class="ok">✓ {{ 'settings.connected' | translate }}</h3>
+              <p>
+                {{
+                  (connection.relay ? 'settings.viaRelay' : connection.local ? 'settings.viaLocal' : 'settings.viaRemote')
+                    | translate
+                }}
+              </p>
+            </ion-label>
+          } @else if (testFailed) {
+            <ion-label class="ion-text-wrap">
+              <h3 class="ko">✗ {{ 'settings.unreachable' | translate }}</h3>
+              <p>{{ 'settings.unreachableHelp' | translate }}</p>
+            </ion-label>
+          }
+          <ion-button slot="end" fill="clear" [disabled]="testing" (click)="test()">
+            {{ 'settings.test' | translate }}
+          </ion-button>
+        </ion-item>
+      </ion-list>
+    }
+
+    <!-- Manual configuration -->
+    @if (!settings.userToken && !pin) {
+      <ion-list inset="true">
+        <ion-item button="true" detail="false" (click)="showManual = !showManual">
+          <ion-label>{{ 'settings.manual' | translate }}</ion-label>
+          <span slot="end">{{ showManual ? '−' : '+' }}</span>
+        </ion-item>
+        @if (showManual) {
+          <ion-item>
+            <ion-input
+              label="{{ 'settings.manualUrl' | translate }}"
+              labelPlacement="stacked"
+              placeholder="http://192.168.1.10:32400"
+              inputmode="url"
+              autocapitalize="off"
+              [(ngModel)]="manualUrl"
+            ></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input
+              label="{{ 'settings.manualToken' | translate }}"
+              labelPlacement="stacked"
+              type="password"
+              autocapitalize="off"
+              [(ngModel)]="manualToken"
+            ></ion-input>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-label class="ion-text-wrap">
+              <p>{{ 'settings.manualHelp' | translate }}</p>
+            </ion-label>
+          </ion-item>
+          <div class="buttons">
+            <ion-button expand="block" (click)="saveManual()">{{ 'settings.save' | translate }}</ion-button>
+          </div>
+        }
+      </ion-list>
+    }
+  }
+</div>
+</ng-template>

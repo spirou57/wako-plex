@@ -1,0 +1,68 @@
+{
+  "button": {
+    "searching": "Recherche dans Plex…",
+    "play": "Lire sur Plex",
+    "resume": "Reprendre à {{time}}",
+    "notFound": "Pas dans ta bibliothèque Plex",
+    "configure": "Connecter mon serveur Plex",
+    "error": "Serveur Plex injoignable · Réessayer"
+  },
+  "sheet": {
+    "title": "Lire depuis Plex",
+    "play": "Lire",
+    "resume": "Reprendre à {{time}}",
+    "fromStart": "Depuis le début",
+    "transcode": "Lecture convertie par Plex (si le fichier ne se lit pas)",
+    "cancel": "Annuler"
+  },
+  "settings": {
+    "close": "Fermer",
+    "account": "Compte Plex",
+    "signInHelp": "Connecte-toi avec ton compte Plex pour que wako trouve automatiquement ton serveur.",
+    "signIn": "Se connecter avec Plex",
+    "pinHelp": "Va sur plex.tv/link (connecté à ton compte Plex) et entre ce code :",
+    "pinWaiting": "En attente de validation…",
+    "pinError": "Impossible de contacter plex.tv. Vérifie ta connexion internet.",
+    "openLink": "Ouvrir plex.tv/link",
+    "cancel": "Annuler",
+    "signedInAs": "Connecté en tant que",
+    "signOut": "Déconnexion",
+    "server": "Serveur",
+    "noServer": "Aucun serveur Plex trouvé sur ce compte.",
+    "testing": "Test de la connexion…",
+    "test": "Tester",
+    "connected": "Serveur accessible",
+    "viaLocal": "Via le réseau local",
+    "viaRemote": "Via internet (accès à distance)",
+    "viaRelay": "Via le relais Plex (débit limité). Active l'accès à distance sur ton serveur pour une meilleure qualité.",
+    "unreachable": "Serveur injoignable",
+    "unreachableHelp": "Vérifie que ton serveur Plex est allumé et, hors de chez toi, que l'accès à distance est activé.",
+    "manual": "Configuration manuelle (avancé)",
+    "manualUrl": "Adresse du serveur",
+    "manualToken": "Jeton Plex (X-Plex-Token)",
+    "manualHelp": "Pour trouver ton jeton : dans Plex Web, ouvre un film › ⋯ › Infos multimédias › Afficher le XML ; le jeton est à la fin de l'adresse (X-Plex-Token=…).",
+    "save": "Enregistrer"
+  },
+  "shared": {
+    "cancel": "Annuler"
+  },
+  "actionSheets": {
+    "file-action": {
+      "openTitle": "Ouvrir avec",
+      "actions": {
+        "wako-video-player": "Lecteur wako",
+        "copy-url": "Copier l'URL",
+        "download-vlc": "Télécharger avec VLC",
+        "play-nplayer": "Lire avec nPlayer",
+        "play-infuse": "Lire avec Infuse",
+        "share-url": "Partager l'URL",
+        "play-vlc": "Lire avec VLC",
+        "play-kodi": "Lire sur Kodi",
+        "cast": "Caster",
+        "add-to-playlist": "Ajouter à la playlist",
+        "play-outplayer": "Lire avec Outplayer",
+        "open-with": "Ouvrir avec…"
+      }
+    }
+  }
+}

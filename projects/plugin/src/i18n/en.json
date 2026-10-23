@@ -1,0 +1,68 @@
+{
+  "button": {
+    "searching": "Searching Plex…",
+    "play": "Play on Plex",
+    "resume": "Resume at {{time}}",
+    "notFound": "Not in your Plex library",
+    "configure": "Connect my Plex server",
+    "error": "Plex server unreachable · Retry"
+  },
+  "sheet": {
+    "title": "Play from Plex",
+    "play": "Play",
+    "resume": "Resume at {{time}}",
+    "fromStart": "From the beginning",
+    "transcode": "Play converted by Plex (if the file won't play)",
+    "cancel": "Cancel"
+  },
+  "settings": {
+    "close": "Close",
+    "account": "Plex account",
+    "signInHelp": "Sign in with your Plex account so wako can find your server automatically.",
+    "signIn": "Sign in with Plex",
+    "pinHelp": "Go to plex.tv/link (signed in to your Plex account) and enter this code:",
+    "pinWaiting": "Waiting for confirmation…",
+    "pinError": "Could not reach plex.tv. Check your internet connection.",
+    "openLink": "Open plex.tv/link",
+    "cancel": "Cancel",
+    "signedInAs": "Signed in as",
+    "signOut": "Sign out",
+    "server": "Server",
+    "noServer": "No Plex server found on this account.",
+    "testing": "Testing connection…",
+    "test": "Test",
+    "connected": "Server reachable",
+    "viaLocal": "Over the local network",
+    "viaRemote": "Over the internet (remote access)",
+    "viaRelay": "Through the Plex relay (limited bandwidth). Enable remote access on your server for better quality.",
+    "unreachable": "Server unreachable",
+    "unreachableHelp": "Make sure your Plex server is on and, away from home, that remote access is enabled.",
+    "manual": "Manual setup (advanced)",
+    "manualUrl": "Server address",
+    "manualToken": "Plex token (X-Plex-Token)",
+    "manualHelp": "To find your token: in Plex Web, open a movie › ⋯ › Get Info › View XML; the token is at the end of the address (X-Plex-Token=…).",
+    "save": "Save"
+  },
+  "shared": {
+    "cancel": "Cancel"
+  },
+  "actionSheets": {
+    "file-action": {
+      "openTitle": "Open with",
+      "actions": {
+        "wako-video-player": "wako player",
+        "copy-url": "Copy URL",
+        "download-vlc": "Download with VLC",
+        "play-nplayer": "Play with nPlayer",
+        "play-infuse": "Play with Infuse",
+        "share-url": "Share URL",
+        "play-vlc": "Play with VLC",
+        "play-kodi": "Play on Kodi",
+        "cast": "Cast",
+        "add-to-playlist": "Add to playlist",
+        "play-outplayer": "Play with Outplayer",
+        "open-with": "Open with…"
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "id": "plugin.plex-player",
+  "name": "Plex",
+  "description": "Play the movies and episodes of your own Plex server",
+  "author": "abdel",
+  "actions": ["movies", "episodes"],
+  "entryPointV4": "/plugin.js",
+  "languages": {
+    "en": "/i18n/en.json",
+    "fr": "/i18n/fr.json"
+  },
+  "changeLogs": {
+    "1.0.0": "Initial version"
+  }
+}
