@@ -1,0 +1,77 @@
+{
+  "button": {
+    "searching": "Looking on AllDebrid…",
+    "play": "Play from AllDebrid",
+    "playMany": "Play from AllDebrid ({{count}} files)",
+    "notFound": "Not on AllDebrid · Add a magnet",
+    "configure": "Connect my AllDebrid account",
+    "error": "AllDebrid unreachable · Retry",
+    "playError": "Could not play this file",
+    "pending": "AllDebrid is downloading… · Refresh"
+  },
+  "sheet": {
+    "title": "Play from AllDebrid",
+    "addMagnet": "Add another magnet…",
+    "cancel": "Cancel"
+  },
+  "add": {
+    "title": "Add to AllDebrid",
+    "help": "Paste a magnet link (or a hash). AllDebrid downloads it for you.",
+    "confirm": "Add",
+    "invalid": "This is not a valid magnet link",
+    "ready": "Added: ready to play",
+    "queued": "Added: AllDebrid is downloading it, come back in a few minutes",
+    "error": "AllDebrid refused this magnet"
+  },
+  "settings": {
+    "close": "Close",
+    "account": "AllDebrid account",
+    "signInHelp": "Sign in with your AllDebrid account: enter a code on alldebrid.com/pin, no password to type in wako.",
+    "signIn": "Sign in with AllDebrid",
+    "pinHelp": "Go to alldebrid.com/pin (signed in to your account) and enter this code:",
+    "pinWaiting": "Waiting for validation…",
+    "pinError": "Could not reach AllDebrid. Check your internet connection.",
+    "openPin": "Open alldebrid.com/pin",
+    "cancel": "Cancel",
+    "signedInAs": "Signed in as",
+    "notPremium": "not a premium account",
+    "signOut": "Sign out",
+    "addMagnet": "Add a magnet",
+    "magnetLabel": "Magnet link or hash",
+    "send": "Send to AllDebrid",
+    "result": {
+      "ready": "Added: ready to play.",
+      "queued": "Added: AllDebrid is downloading it, ready in a few minutes.",
+      "invalid": "This is not a valid magnet link.",
+      "error": "AllDebrid refused this magnet (premium required? limit of 30 active magnets?)."
+    },
+    "explorerHelp": "Your files are in wako's file explorer › AllDebrid. Tap a file to play it with Infuse, VLC, etc.",
+    "manual": "API key (advanced)",
+    "apiKey": "AllDebrid API key",
+    "manualHelp": "Create one on alldebrid.com › My account › API keys.",
+    "manualError": "Key refused by AllDebrid.",
+    "save": "Save"
+  },
+  "shared": {
+    "cancel": "Cancel"
+  },
+  "actionSheets": {
+    "file-action": {
+      "openTitle": "Open with",
+      "actions": {
+        "wako-video-player": "wako player",
+        "copy-url": "Copy URL",
+        "download-vlc": "Download with VLC",
+        "play-nplayer": "Play with nPlayer",
+        "play-infuse": "Play with Infuse",
+        "share-url": "Share URL",
+        "play-vlc": "Play with VLC",
+        "play-kodi": "Play on Kodi",
+        "cast": "Cast",
+        "add-to-playlist": "Add to playlist",
+        "play-outplayer": "Play with Outplayer",
+        "open-with": "Open with…"
+      }
+    }
+  }
+}

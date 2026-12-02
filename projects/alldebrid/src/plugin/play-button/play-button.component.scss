@@ -1,0 +1,30 @@
+:host {
+  display: block;
+  margin: 8px 0;
+}
+
+.ad-play {
+  --background: #1d2a3a;
+  --background-activated: #16202c;
+  --color: #ffffff;
+  --border-radius: 10px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+
+  &.ad-muted {
+    opacity: 0.6;
+  }
+}
+
+.ad-logo {
+  color: #f4b400;
+  font-weight: 800;
+  letter-spacing: 1px;
+  margin-inline-end: 10px;
+}
+
+ion-spinner {
+  color: #f4b400;
+  margin-inline-end: 6px;
+}

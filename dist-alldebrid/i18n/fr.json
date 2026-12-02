@@ -1,0 +1,77 @@
+{
+  "button": {
+    "searching": "Recherche sur AllDebrid…",
+    "play": "Lire depuis AllDebrid",
+    "playMany": "Lire depuis AllDebrid ({{count}} fichiers)",
+    "notFound": "Pas sur AllDebrid · Ajouter un magnet",
+    "configure": "Connecter mon compte AllDebrid",
+    "error": "AllDebrid injoignable · Réessayer",
+    "playError": "Impossible de lire ce fichier",
+    "pending": "AllDebrid télécharge… · Actualiser"
+  },
+  "sheet": {
+    "title": "Lire depuis AllDebrid",
+    "addMagnet": "Ajouter un autre magnet…",
+    "cancel": "Annuler"
+  },
+  "add": {
+    "title": "Ajouter à AllDebrid",
+    "help": "Colle un lien magnet (ou un hash). AllDebrid le télécharge pour toi.",
+    "confirm": "Ajouter",
+    "invalid": "Ce n'est pas un lien magnet valide",
+    "ready": "Ajouté : déjà prêt à lire",
+    "queued": "Ajouté : AllDebrid le télécharge, reviens dans quelques minutes",
+    "error": "AllDebrid a refusé ce magnet"
+  },
+  "settings": {
+    "close": "Fermer",
+    "account": "Compte AllDebrid",
+    "signInHelp": "Connecte-toi avec ton compte AllDebrid : un code à entrer sur alldebrid.com/pin, sans mot de passe à taper dans wako.",
+    "signIn": "Se connecter avec AllDebrid",
+    "pinHelp": "Va sur alldebrid.com/pin (connecté à ton compte) et entre ce code :",
+    "pinWaiting": "En attente de validation…",
+    "pinError": "Impossible de contacter AllDebrid. Vérifie ta connexion internet.",
+    "openPin": "Ouvrir alldebrid.com/pin",
+    "cancel": "Annuler",
+    "signedInAs": "Connecté en tant que",
+    "notPremium": "abonnement non premium",
+    "signOut": "Déconnexion",
+    "addMagnet": "Ajouter un magnet",
+    "magnetLabel": "Lien magnet ou hash",
+    "send": "Envoyer sur AllDebrid",
+    "result": {
+      "ready": "Ajouté : déjà prêt à lire.",
+      "queued": "Ajouté : AllDebrid le télécharge, ce sera prêt dans quelques minutes.",
+      "invalid": "Ce n'est pas un lien magnet valide.",
+      "error": "AllDebrid a refusé ce magnet (abonnement premium requis ? limite de 30 magnets actifs ?)."
+    },
+    "explorerHelp": "Tes fichiers sont dans l'explorateur de fichiers de wako › AllDebrid. Touche un fichier pour le lire avec Infuse, VLC, etc.",
+    "manual": "Clé API (avancé)",
+    "apiKey": "Clé API AllDebrid",
+    "manualHelp": "Tu la crées sur alldebrid.com › Mon compte › Clés API.",
+    "manualError": "Clé refusée par AllDebrid.",
+    "save": "Enregistrer"
+  },
+  "shared": {
+    "cancel": "Annuler"
+  },
+  "actionSheets": {
+    "file-action": {
+      "openTitle": "Ouvrir avec",
+      "actions": {
+        "wako-video-player": "Lecteur wako",
+        "copy-url": "Copier l'URL",
+        "download-vlc": "Télécharger avec VLC",
+        "play-nplayer": "Lire avec nPlayer",
+        "play-infuse": "Lire avec Infuse",
+        "share-url": "Partager l'URL",
+        "play-vlc": "Lire avec VLC",
+        "play-kodi": "Lire sur Kodi",
+        "cast": "Caster",
+        "add-to-playlist": "Ajouter à la playlist",
+        "play-outplayer": "Lire avec Outplayer",
+        "open-with": "Ouvrir avec…"
+      }
+    }
+  }
+}

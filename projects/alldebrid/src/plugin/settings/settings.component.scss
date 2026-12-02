@@ -1,0 +1,35 @@
+.ad-settings {
+  padding-bottom: 24px;
+}
+
+.pin-code {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: 10px;
+  text-align: center;
+  padding: 12px 0;
+  color: #f4b400;
+  font-family: ui-monospace, Menlo, monospace;
+}
+
+.buttons {
+  padding: 4px 16px 12px;
+}
+
+.ad-yellow {
+  --background: #f4b400;
+  --background-activated: #cc8e0b;
+  --color: #1d2a3a;
+  font-weight: 700;
+  text-transform: none;
+}
+
+.ok {
+  color: var(--ion-color-success, #2dd36f);
+  font-weight: 600;
+}
+
+.ko {
+  color: var(--ion-color-danger, #eb445a);
+  font-weight: 600;
+}

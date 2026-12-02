@@ -1,0 +1,13 @@
+<ion-button
+  class="ad-play"
+  expand="block"
+  [class.ad-muted]="state === 'searching'"
+  [disabled]="state === 'searching' || busy"
+  (click)="onClick()"
+>
+  @if (state === 'searching' || busy) {
+    <ion-spinner name="dots" slot="start"></ion-spinner>
+  }
+  <span class="ad-logo" slot="start">AD</span>
+  {{ label }}
+</ion-button>

@@ -44,7 +44,7 @@ http
 
     // static files
     if (p.startsWith('/addon/')) {
-      const file = path.join(ROOT, '..', 'dist', p.slice('/addon/'.length));
+      const file = path.join(ROOT, '..', process.env.ADDON_DIR || 'dist', p.slice('/addon/'.length));
       return fs.existsSync(file) ? res.end(fs.readFileSync(file)) : (res.writeHead(404), res.end());
     }
     if (!p.startsWith('/library') && p !== '/identity') {

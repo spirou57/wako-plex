@@ -3,9 +3,11 @@
   "version": "1.0.0",
   "description": "Add-on wako : lire les films et séries de ton serveur Plex",
   "scripts": {
-    "build": "rm -rf dist && ng build plugin && node scripts/after-build.js",
+    "build": "npm run build:plex && npm run build:alldebrid",
     "harness:build": "cd harness && ng build",
-    "harness:test": "node harness/mock-server.js & sleep 1 && node harness/test.js harness/shot.png; kill %1"
+    "harness:test": "node harness/mock-server.js & sleep 1 && node harness/test.js harness/shot.png; kill %1",
+    "build:plex": "rm -rf dist && ng build plugin && node scripts/after-build.js plugin dist",
+    "build:alldebrid": "rm -rf dist-alldebrid && ng build alldebrid && node scripts/after-build.js alldebrid dist-alldebrid"
   },
   "author": "",
   "license": "ISC",

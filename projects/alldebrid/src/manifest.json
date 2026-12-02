@@ -1,0 +1,16 @@
+{
+  "version": "1.0.0",
+  "id": "plugin.alldebrid",
+  "name": "AllDebrid",
+  "description": "Add magnets to AllDebrid and play your AllDebrid files (Infuse, VLC, wako player...)",
+  "author": "abdel",
+  "actions": ["movies", "episodes", "file-explorer"],
+  "entryPointV4": "/plugin.js",
+  "languages": {
+    "en": "/i18n/en.json",
+    "fr": "/i18n/fr.json"
+  },
+  "changeLogs": {
+    "1.0.0": "Initial version"
+  }
+}

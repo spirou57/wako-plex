@@ -1,0 +1,147 @@
+@if (isModal) {
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>AllDebrid</ion-title>
+      <ion-buttons slot="end">
+        <ion-button (click)="close()">{{ 'settings.close' | translate }}</ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content>
+    <ng-container *ngTemplateOutlet="body"></ng-container>
+  </ion-content>
+} @else {
+  <ng-container *ngTemplateOutlet="body"></ng-container>
+}
+
+<ng-template #body>
+<div class="ad-settings">
+  @if (settings) {
+    <ion-list inset="true">
+      <ion-list-header>
+        <ion-label>{{ 'settings.account' | translate }}</ion-label>
+      </ion-list-header>
+
+      @if (settings.apiKey) {
+        <ion-item>
+          <ion-label>
+            <h3>{{ 'settings.signedInAs' | translate }}</h3>
+            <p>
+              {{ settings.username }}
+              @if (!settings.isPremium) {
+                · <span class="ko">{{ 'settings.notPremium' | translate }}</span>
+              }
+            </p>
+          </ion-label>
+          <ion-button slot="end" fill="clear" color="danger" (click)="signOut()">
+            {{ 'settings.signOut' | translate }}
+          </ion-button>
+        </ion-item>
+      } @else if (pin) {
+        <ion-item lines="none">
+          <ion-label class="ion-text-wrap">
+            <p>{{ 'settings.pinHelp' | translate }}</p>
+          </ion-label>
+        </ion-item>
+        <div class="pin-code">{{ pin.pin }}</div>
+        <ion-item lines="none">
+          <ion-spinner name="dots" slot="start"></ion-spinner>
+          <ion-label>{{ 'settings.pinWaiting' | translate }}</ion-label>
+        </ion-item>
+        <div class="buttons">
+          <ion-button expand="block" class="ad-yellow" (click)="openPinPage()">
+            {{ 'settings.openPin' | translate }}
+          </ion-button>
+          <ion-button expand="block" fill="clear" (click)="cancelSignIn()">
+            {{ 'settings.cancel' | translate }}
+          </ion-button>
+        </div>
+      } @else {
+        <ion-item lines="none">
+          <ion-label class="ion-text-wrap">
+            <p>{{ 'settings.signInHelp' | translate }}</p>
+          </ion-label>
+        </ion-item>
+        <div class="buttons">
+          <ion-button expand="block" class="ad-yellow" (click)="signIn()">
+            {{ 'settings.signIn' | translate }}
+          </ion-button>
+        </div>
+        @if (pinError) {
+          <ion-item lines="none">
+            <ion-label color="danger" class="ion-text-wrap">{{ 'settings.pinError' | translate }}</ion-label>
+          </ion-item>
+        }
+      }
+    </ion-list>
+
+    @if (settings.apiKey) {
+      <ion-list inset="true">
+        <ion-list-header>
+          <ion-label>{{ 'settings.addMagnet' | translate }}</ion-label>
+        </ion-list-header>
+        <ion-item>
+          <ion-input
+            label="{{ 'settings.magnetLabel' | translate }}"
+            labelPlacement="stacked"
+            placeholder="magnet:?xt=urn:btih:…"
+            inputmode="url"
+            autocapitalize="off"
+            [(ngModel)]="magnet"
+          ></ion-input>
+        </ion-item>
+        <div class="buttons">
+          <ion-button expand="block" [disabled]="adding || !magnet.trim()" (click)="addMagnet()">
+            {{ 'settings.send' | translate }}
+          </ion-button>
+        </div>
+        @if (magnetResult) {
+          <ion-item lines="none">
+            <ion-label class="ion-text-wrap" [class.ok]="magnetResult === 'ready' || magnetResult === 'queued'" [class.ko]="magnetResult === 'invalid' || magnetResult === 'error'">
+              {{ 'settings.result.' + magnetResult | translate }}
+            </ion-label>
+          </ion-item>
+        }
+        <ion-item lines="none">
+          <ion-label class="ion-text-wrap">
+            <p>{{ 'settings.explorerHelp' | translate }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    }
+
+    @if (!settings.apiKey && !pin) {
+      <ion-list inset="true">
+        <ion-item button="true" detail="false" (click)="showManual = !showManual">
+          <ion-label>{{ 'settings.manual' | translate }}</ion-label>
+          <span slot="end">{{ showManual ? '−' : '+' }}</span>
+        </ion-item>
+        @if (showManual) {
+          <ion-item>
+            <ion-input
+              label="{{ 'settings.apiKey' | translate }}"
+              labelPlacement="stacked"
+              type="password"
+              autocapitalize="off"
+              [(ngModel)]="manualKey"
+            ></ion-input>
+          </ion-item>
+          <ion-item lines="none">
+            <ion-label class="ion-text-wrap">
+              <p>{{ 'settings.manualHelp' | translate }}</p>
+            </ion-label>
+          </ion-item>
+          @if (manualError) {
+            <ion-item lines="none">
+              <ion-label color="danger" class="ion-text-wrap">{{ 'settings.manualError' | translate }}</ion-label>
+            </ion-item>
+          }
+          <div class="buttons">
+            <ion-button expand="block" (click)="saveManual()">{{ 'settings.save' | translate }}</ion-button>
+          </div>
+        }
+      </ion-list>
+    }
+  }
+</div>
+</ng-template>
